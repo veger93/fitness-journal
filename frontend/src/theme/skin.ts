@@ -20,6 +20,13 @@ export interface SkinInfo {
 }
 
 export const SKINS: SkinInfo[] = [
+  {
+    id: 'metro',
+    title: 'Метро',
+    description: 'чёрный и жёлтый, как в зале · основной',
+    fixedTheme: 'dark',
+    themeColor: '#0a0a0a',
+  },
   { id: 'classic', title: 'Классика', description: 'как было: строгий и светлый', fixedTheme: null, themeColor: null },
   {
     id: 'glass',
@@ -35,13 +42,6 @@ export const SKINS: SkinInfo[] = [
     fixedTheme: 'light',
     themeColor: '#fbfaf5',
   },
-  {
-    id: 'metro',
-    title: 'Метро',
-    description: 'чёрный и жёлтый, как в зале',
-    fixedTheme: 'dark',
-    themeColor: '#0a0a0a',
-  },
 ];
 
 /** Шрифты стиля — грузим только когда стиль выбран: «Классике» лишние килобайты не нужны */
@@ -55,6 +55,13 @@ export const SKIN_FONTS: Partial<Record<Skin, string>> = {
 
 export const SKIN_STORAGE_KEY = 'vegas.skin';
 
+/**
+ * Стиль по умолчанию — для всех, кто ещё не выбирал сам (решение 01.12: основной — «Метро»).
+ * Кто выбрал другой стиль в Профиле — у того он и остаётся (выбор хранится в браузере).
+ * Ту же строку повторяет ранний скрипт в index.html — менять оба места вместе.
+ */
+export const DEFAULT_SKIN: Skin = 'metro';
+
 export function isSkin(value: unknown): value is Skin {
   return SKINS.some((s) => s.id === value);
 }
@@ -67,9 +74,9 @@ export function skinInfo(skin: Skin): SkinInfo {
 export function loadSkin(): Skin {
   try {
     const saved = localStorage.getItem(SKIN_STORAGE_KEY);
-    return isSkin(saved) ? saved : 'classic';
+    return isSkin(saved) ? saved : DEFAULT_SKIN;
   } catch {
-    return 'classic';
+    return DEFAULT_SKIN;
   }
 }
 

@@ -3,8 +3,10 @@
  * тёмные кнопки, один синий акцент, малиновый — для риска и рекордов. Шрифт Manrope.
  * Включается <html data-skin="glass"> (ThemeProvider). Только светлый вариант (fixedTheme: 'light').
  * Устройство как у notebook.css и metro.css: сначала токены, потом детали по классам-крючкам ui-*.
+ *
+ * :not(:has([data-skin-off])) — на страницах-витринах (лендинг для гостей) стиль не действует.
  */
-:root[data-skin='glass'] {
+:root[data-skin='glass']:not(:has([data-skin-off])) {
   color-scheme: light;
 
   --font-display: 'Manrope', system-ui, sans-serif;
@@ -43,7 +45,7 @@
 }
 
 @media (max-width: 640px) {
-  :root[data-skin='glass'] {
+  :root[data-skin='glass']:not(:has([data-skin-off])) {
     --text-h1: 26px;
   }
 }
@@ -54,7 +56,7 @@
  * Блики — мягкие радиальные градиенты, без filter: blur (он дорогой на телефоне).
  * Движение — только transform: его считает видеокарта, прокрутку не тормозит.
  */
-:root[data-skin='glass'] body::before {
+:root[data-skin='glass']:not(:has([data-skin-off])) body::before {
   content: '';
   position: fixed;
   inset: -15%;
@@ -75,8 +77,8 @@
 }
 
 /* ---------- стекло: карточки, списки, вкладки ---------- */
-:root[data-skin='glass'] .ui-card--default,
-:root[data-skin='glass'] .ui-list {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-card--default,
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-list {
   background: var(--gl-glass);
   border: 1px solid var(--gl-edge);
   box-shadow: var(--gl-shadow);
@@ -85,7 +87,7 @@
 }
 
 /* главная карточка — тёмное стекло */
-:root[data-skin='glass'] .ui-card--inverse {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-card--inverse {
   background: rgb(16 19 42 / 0.92);
   border: 1px solid rgb(255 255 255 / 0.18);
   box-shadow: 0 16px 36px rgb(16 19 42 / 0.28);
@@ -94,13 +96,13 @@
 }
 
 /* риск — малиновое стекло */
-:root[data-skin='glass'] .ui-card--accent {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-card--accent {
   box-shadow: 0 14px 32px rgb(216 31 106 / 0.3);
 }
 
 /* карточки мягко всплывают при открытии экрана */
-:root[data-skin='glass'] .ui-card,
-:root[data-skin='glass'] .ui-list {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-card,
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-list {
   animation: gl-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -112,7 +114,7 @@
 }
 
 /* окна — плотнее стекло, чтобы текст под ними не мешал */
-:root[data-skin='glass'] .ui-dialog {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-dialog {
   background: rgb(255 255 255 / 0.86);
   border: 1px solid var(--gl-edge);
   -webkit-backdrop-filter: var(--gl-blur);
@@ -120,7 +122,7 @@
 }
 
 /* нижние вкладки: стеклянная панель, выбранная — тёмная капсула */
-:root[data-skin='glass'] .ui-tabbar {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-tabbar {
   --text-on-inverse: #555c78; /* невыбранные вкладки */
   --text: #ffffff; /* выбранная — белая на тёмной капсуле */
   background: rgb(255 255 255 / 0.72);
@@ -130,19 +132,19 @@
   backdrop-filter: var(--gl-blur);
 }
 
-:root[data-skin='glass'] .ui-tabbar-capsule {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-tabbar-capsule {
   background: var(--gl-ink);
 }
 
 /* ---------- текст ---------- */
-:root[data-skin='glass'] .ui-h1,
-:root[data-skin='glass'] .ui-dialog-title {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-h1,
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-dialog-title {
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 /* ---------- кнопки ---------- */
-:root[data-skin='glass'] .ui-btn {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-btn {
   font-weight: 700;
   transition:
     transform 0.15s,
@@ -150,46 +152,46 @@
     opacity 0.15s;
 }
 
-:root[data-skin='glass'] .ui-btn--primary {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-btn--primary {
   box-shadow: 0 8px 20px rgb(16 19 42 / 0.22);
 }
 
-:root[data-skin='glass'] .ui-btn--accent {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-btn--accent {
   background: var(--gl-blue);
   color: #ffffff;
   box-shadow: 0 10px 26px rgb(51 80 245 / 0.35);
 }
 
-:root[data-skin='glass'] .ui-btn--surface {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-btn--surface {
   background: rgb(255 255 255 / 0.7);
   -webkit-backdrop-filter: var(--gl-blur);
   backdrop-filter: var(--gl-blur);
 }
 
-:root[data-skin='glass'] .ui-btn:active:not(:disabled) {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-btn:active:not(:disabled) {
   transform: scale(0.97);
 }
 
 /* на тёмной главной карточке основная кнопка — белая */
-:root[data-skin='glass'] .ui-card--inverse .ui-btn--primary {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-card--inverse .ui-btn--primary {
   background: #ffffff;
   color: var(--gl-ink);
 }
 
 /* поле в фокусе — синим акцентом */
-:root[data-skin='glass'] .ui-input:focus {
+:root[data-skin='glass']:not(:has([data-skin-off])) .ui-input:focus {
   border-color: var(--gl-blue);
 }
 
 /* кто просит меньше движения — без плавающих бликов и всплытия, вид тот же */
 @media (prefers-reduced-motion: reduce) {
-  :root[data-skin='glass'] body::before,
-  :root[data-skin='glass'] .ui-card,
-  :root[data-skin='glass'] .ui-list {
+  :root[data-skin='glass']:not(:has([data-skin-off])) body::before,
+  :root[data-skin='glass']:not(:has([data-skin-off])) .ui-card,
+  :root[data-skin='glass']:not(:has([data-skin-off])) .ui-list {
     animation: none;
   }
 
-  :root[data-skin='glass'] .ui-btn {
+  :root[data-skin='glass']:not(:has([data-skin-off])) .ui-btn {
     transition: none;
   }
 }

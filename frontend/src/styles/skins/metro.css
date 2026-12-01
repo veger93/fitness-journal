@@ -4,8 +4,10 @@
  * заголовки — Unbounded 800 прописными. За карточками — неподвижное тёмное фото тела.
  * Включается <html data-skin="metro"> (ThemeProvider). Только тёмный вариант (fixedTheme: 'dark').
  * Устройство как у notebook.css: сначала токены, потом детали по классам-крючкам ui-*.
+ *
+ * :not(:has([data-skin-off])) — на страницах-витринах (лендинг для гостей) стиль не действует.
  */
-:root[data-skin='metro'] {
+:root[data-skin='metro']:not(:has([data-skin-off])) {
   color-scheme: dark;
 
   --font-display: 'Unbounded', 'Onest', system-ui, sans-serif;
@@ -41,28 +43,28 @@
 }
 
 @media (max-width: 640px) {
-  :root[data-skin='metro'] {
+  :root[data-skin='metro']:not(:has([data-skin-off])) {
     --text-h1: 22px;
   }
 }
 
 /* ---------- заголовки: жирно и прописными ---------- */
-:root[data-skin='metro'] .ui-h1,
-:root[data-skin='metro'] .ui-dialog-title {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-h1,
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-dialog-title {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0;
   line-height: 1.2;
 }
 
-:root[data-skin='metro'] .ui-h2 {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-h2 {
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.02em;
 }
 
 /* ---------- кнопки: жёлтые с нижней гранью, при нажатии «проседают» ---------- */
-:root[data-skin='metro'] .ui-btn {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-btn {
   font-weight: 700;
   transition:
     transform 0.1s,
@@ -70,23 +72,23 @@
     opacity 0.15s;
 }
 
-:root[data-skin='metro'] .ui-btn--primary,
-:root[data-skin='metro'] .ui-btn--accent {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-btn--primary,
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-btn--accent {
   box-shadow: 0 5px 0 var(--mt-edge);
 }
 
-:root[data-skin='metro'] .ui-btn--primary:active:not(:disabled),
-:root[data-skin='metro'] .ui-btn--accent:active:not(:disabled) {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-btn--primary:active:not(:disabled),
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-btn--accent:active:not(:disabled) {
   transform: translateY(4px);
   box-shadow: 0 1px 0 var(--mt-edge);
 }
 
-:root[data-skin='metro'] .ui-btn--secondary {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-btn--secondary {
   color: var(--mt-yellow);
 }
 
 /* ---------- главная карточка — жёлтая; кнопки на ней белые (жёлтая на жёлтом пропала бы) ---------- */
-:root[data-skin='metro'] .ui-card--inverse {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-card--inverse {
   --surface-inverse: #f7f7f7;
   --text-on-inverse: var(--mt-on-yellow);
   --text-muted: rgb(12 21 26 / 0.72);
@@ -97,13 +99,13 @@
 }
 
 /* на жёлтой карточке вторичная кнопка — тёмная, а не жёлтая */
-:root[data-skin='metro'] .ui-card--inverse .ui-btn--secondary,
-:root[data-skin='metro'] .ui-card--accent .ui-btn--secondary {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-card--inverse .ui-btn--secondary,
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-card--accent .ui-btn--secondary {
   color: var(--mt-on-yellow);
 }
 
 /* риск: жёлтая карточка, как главная */
-:root[data-skin='metro'] .ui-card--accent {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-card--accent {
   --mt-edge: rgb(12 21 26 / 0.35);
 }
 
@@ -114,20 +116,20 @@
   }
 }
 
-:root[data-skin='metro'] .ui-card--default,
-:root[data-skin='metro'] .ui-list {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-card--default,
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-list {
   border: 1px solid var(--border);
 }
 
 /* ---------- нижние вкладки: тёмная панель, выбранная — жёлтая ---------- */
-:root[data-skin='metro'] .ui-tabbar {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-tabbar {
   --text-on-inverse: #c9c9c9; /* невыбранные вкладки */
   --text: var(--mt-on-yellow); /* выбранная — тёмная на жёлтом */
   background: #1a1a1a;
   border: 1px solid #303030;
 }
 
-:root[data-skin='metro'] .ui-tabbar-capsule {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-tabbar-capsule {
   background: var(--mt-yellow);
 }
 
@@ -138,8 +140,8 @@
  * Слои не двигаются при прокрутке и рисуются один раз: на скорость листания не влияют.
  * Фото: Pexels, бесплатная лицензия (docs/styles.md). Скачивается только в «Метро» — правило срабатывает лишь тут.
  */
-:root[data-skin='metro'] body::before,
-:root[data-skin='metro'] body::after {
+:root[data-skin='metro']:not(:has([data-skin-off])) body::before,
+:root[data-skin='metro']:not(:has([data-skin-off])) body::after {
   content: '';
   position: fixed;
   inset: 0;
@@ -147,13 +149,13 @@
   pointer-events: none;
 }
 
-:root[data-skin='metro'] body::before {
+:root[data-skin='metro']:not(:has([data-skin-off])) body::before {
   background: url('../../assets/skins/metro/shoulders.webp') center 30% / cover no-repeat;
   animation: mt-fade 0.8s ease-out both;
 }
 
 /* отблеск — как свет ламп в зале; сверху и снизу темнее — заголовок и вкладки читаются */
-:root[data-skin='metro'] body::after {
+:root[data-skin='metro']:not(:has([data-skin-off])) body::after {
   background:
     radial-gradient(120% 60% at 85% 22%, rgb(255 242 0 / 0.2), transparent 60%),
     linear-gradient(
@@ -168,7 +170,7 @@
 
 /* компьютер: фото справа, к контенту слева плавно уходит в чёрное (растягивать на всю ширину — мыльно) */
 @media (min-width: 769px) {
-  :root[data-skin='metro'] body::before {
+  :root[data-skin='metro']:not(:has([data-skin-off])) body::before {
     left: auto;
     width: min(55vw, 900px);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
@@ -183,21 +185,21 @@
 }
 
 /* карточки поверх фото — полупрозрачные с размытием: сквозь них угадывается рельеф */
-:root[data-skin='metro'] .ui-card--default,
-:root[data-skin='metro'] .ui-list,
-:root[data-skin='metro'] .ui-tabbar {
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-card--default,
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-list,
+:root[data-skin='metro']:not(:has([data-skin-off])) .ui-tabbar {
   background: var(--mt-glass);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-skin='metro'] .ui-card--inverse,
-  :root[data-skin='metro'] body::before {
+  :root[data-skin='metro']:not(:has([data-skin-off])) .ui-card--inverse,
+  :root[data-skin='metro']:not(:has([data-skin-off])) body::before {
     animation: none;
   }
 
-  :root[data-skin='metro'] .ui-btn {
+  :root[data-skin='metro']:not(:has([data-skin-off])) .ui-btn {
     transition: none;
   }
 }
