@@ -46,15 +46,15 @@
       // Логика та же, что в src/theme/theme.ts (здесь копия — React ещё не загружен).
       (function () {
         var choice = 'system';
-        var skin = 'classic';
+        var skin = 'metro'; // стиль по умолчанию — как DEFAULT_SKIN в src/theme/skin.ts
         try {
           choice = localStorage.getItem('vegas.theme') || 'system';
         } catch (e) {}
         try {
-          skin = localStorage.getItem('vegas.skin') || 'classic';
+          skin = localStorage.getItem('vegas.skin') || 'metro';
         } catch (e) {}
         // у «Стекла» и «Тетради» только светлая тема, у «Метро» — только тёмная (src/theme/skin.ts, fixedTheme)
-        if (skin !== 'glass' && skin !== 'notebook' && skin !== 'metro') skin = 'classic';
+        if (skin !== 'classic' && skin !== 'glass' && skin !== 'notebook' && skin !== 'metro') skin = 'metro';
         var dark =
           skin === 'metro' ||
           (skin === 'classic' &&

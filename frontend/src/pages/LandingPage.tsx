@@ -97,7 +97,8 @@ export function LandingPage() {
   useMarquee(marqueeRef);
 
   return (
-    <div data-theme="dark" className={styles.page}>
+    // data-skin-off: витрина в своём фирменном виде — стили из Профиля (Метро и др.) её не трогают (styles/skins/*.css)
+    <div data-theme="dark" data-skin-off className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroPhoto} role="img" aria-label="Атлет в зале" />
         <div className={styles.glow} aria-hidden="true" />
