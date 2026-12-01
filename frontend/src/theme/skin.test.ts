@@ -4,8 +4,8 @@ import { SKIN_STORAGE_KEY, loadSkin, saveSkin, skinInfo } from './skin';
 describe('стиль оформления', () => {
   beforeEach(() => localStorage.clear());
 
-  it('по умолчанию — «Классика»', () => {
-    expect(loadSkin()).toBe('classic');
+  it('по умолчанию — «Метро»', () => {
+    expect(loadSkin()).toBe('metro');
   });
 
   it('сохраняет и читает выбор', () => {
@@ -13,8 +13,10 @@ describe('стиль оформления', () => {
     expect(loadSkin()).toBe('metro');
   });
 
-  it('мусор или удалённый стиль в хранилище — «Классика»', () => {
+  it('мусор или удалённый стиль в хранилище — стиль по умолчанию, а сделанный выбор сохраняется', () => {
     localStorage.setItem(SKIN_STORAGE_KEY, 'poster');
+    expect(loadSkin()).toBe('metro');
+    saveSkin('classic');
     expect(loadSkin()).toBe('classic');
   });
 
