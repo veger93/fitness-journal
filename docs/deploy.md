@@ -260,6 +260,32 @@ docker compose restart notification-service
 
 Скачать к себе (PowerShell): `scp root@<IP>:/home/deploy/vegas/backups/2026-11-01.sql.gz .`
 
+### Копия на свой компьютер — сама, каждый день (Windows)
+
+Копия только на сервере не спасёт, если пропадёт сам сервер. Поэтому компьютер забирает свежую копию себе:
+задача планировщика Windows раз в день (12:15) и при входе в Windows запускает `deploy/windows/backup-pull.ps1`.
+Копии — в папке `backups` рядом с репозиторием (не внутри: в git база попасть не должна), хранятся 30 последних.
+Не получилось — в этой папке появляется `!ОШИБКА-БЭКАПА.txt`, подробности в `backup.log`.
+
+Отдельный SSH-ключ умеет только одно — получить копию: на сервере к нему «пришита» команда `deploy/backup-send.sh`
+(отдаёт сегодняшнюю ночную копию, а если её нет — делает новую). Консоль и другие команды с ним недоступны,
+поэтому ключ можно держать без пароля.
+
+Настройка (один раз):
+
+1. На компьютере (PowerShell) — ключ; на вопросы о пароле (passphrase) дважды нажать Enter:
+   `ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\vegas_backup" -C vegas-pc-backup`
+2. Показать открытую часть ключа: `Get-Content "$env:USERPROFILE\.ssh\vegas_backup.pub"` — одна строка `ssh-ed25519 AAAA… vegas-pc-backup`.
+3. На сервере (`ssh root@<IP>`) дописать её с ограничением — в одну строку:
+   `echo 'restrict,command="bash /home/deploy/vegas/backup-send.sh" ssh-ed25519 AAAA… vegas-pc-backup' >> /root/.ssh/authorized_keys`
+   (`backup-send.sh` кладёт на сервер деплой — после мержа ветки он уже там).
+4. На компьютере — поставить задачу и проверить:
+   `powershell -ExecutionPolicy Bypass -File <репозиторий>\deploy\windows\install-backup-task.ps1`,
+   затем `Start-ScheduledTask -TaskName 'Vegas backup'` — через минуту в `backups` появится `vegas-<дата>.sql.gz`.
+   Реже, например раз в 2 дня: `install-backup-task.ps1 -DaysInterval 2`.
+
+Восстановить из копии (на сервере, в пустую базу): `gunzip -c vegas-<дата>.sql.gz | docker compose exec -T postgres psql -U <DB_USER> -d postgres`.
+
 ## 9. Работа с сервером
 
 ### Вход по ключу вместо пароля
